@@ -1,0 +1,171 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 120 100% 25%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 120 100% 25%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 120 100% 25% / 0.2;
+    --input: 120 100% 25% / 0.2;
+    --ring: 120 100% 25%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 120 100% 25%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 120 100% 25%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 120 100% 25% / 0.2;
+    --input: 120 100% 25% / 0.2;
+    --ring: 120 100% 25%;
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Matrix background effect */
+.matrix-bg {
+  background: 
+    linear-gradient(90deg, transparent 79px, rgba(0, 255, 65, 0.03) 81px, rgba(0, 255, 65, 0.03) 82px, transparent 84px),
+    linear-gradient(rgba(0, 255, 65, 0.03) 79px, transparent 81px, transparent 82px, rgba(0, 255, 65, 0.03) 84px),
+    linear-gradient(90deg, transparent 0%, rgba(0, 255, 65, 0.02) 50%, transparent 100%);
+  background-size: 84px 84px, 84px 84px, 100% 100%;
+  animation: matrix-scroll 20s linear infinite;
+}
+
+@keyframes matrix-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(84px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22c55e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+/* Glitch effect for text */
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 #00ff41, -0.05em -0.025em 0 #ff0040, 0.025em 0.05em 0 #40ff00;
+  }
+  15% {
+    text-shadow: 0.05em 0 0 #00ff41, -0.05em -0.025em 0 #ff0040, 0.025em 0.05em 0 #40ff00;
+  }
+  16% {
+    text-shadow: -0.05em -0.025em 0 #00ff41, 0.025em 0.025em 0 #ff0040, -0.05em -0.05em 0 #40ff00;
+  }
+  49% {
+    text-shadow: -0.05em -0.025em 0 #00ff41, 0.025em 0.025em 0 #ff0040, -0.05em -0.05em 0 #40ff00;
+  }
+  50% {
+    text-shadow: 0.025em 0.05em 0 #00ff41, 0.05em 0 0 #ff0040, 0 -0.05em 0 #40ff00;
+  }
+  99% {
+    text-shadow: 0.025em 0.05em 0 #00ff41, 0.05em 0 0 #ff0040, 0 -0.05em 0 #40ff00;
+  }
+  100% {
+    text-shadow: -0.025em 0 0 #00ff41, -0.025em -0.025em 0 #ff0040, -0.025em -0.05em 0 #40ff00;
+  }
+}
+
+.glitch {
+  animation: glitch 0.3s ease-in-out infinite alternate;
+}
