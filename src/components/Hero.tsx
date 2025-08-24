@@ -64,11 +64,12 @@ const Hero = () => {
             View Projects
           </button>
           <button 
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             className="border border-green-500 text-green-400 hover:bg-green-500/10 font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:scale-105"
           >
             Contact Me
           </button>
-          <a href="public/Anuj_Rawat_Resume.pdf" target="_blank">
+          <a href="/Anuj_Rawat_Resume.pdf" target="_blank">
           <button 
             className="border border-green-500 text-green-400 hover:bg-green-500/10 font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:scale-105"
             //to change the button bg color 
